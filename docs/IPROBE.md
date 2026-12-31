@@ -177,7 +177,7 @@ the geometry, and the session is shared between plugins.
 | `POST /iprobe/connected` | `indices` | `shapeIndices`: all shapes of the pieces of metal these belong to, coils included; `direct`: the given shapes are metal themselves; `ends`: the two device contacts farthest apart. Needs no waveforms |
 | `POST /iprobe/trace` | `net` \| `indices`, `run?` \| `cut?` (numbers from the net result) | current over the window at one segment or cut array; default: the most loaded segment |
 | `POST /iprobe/excitation` | | the terminal currents as `vl3d.excitation.v2`: one terminal per pin and per (device, net) contact, `+` into the metal, `currentA` / `phaseDeg` at the fundamental; coil ends with `role: "through"` |
-| `GET /iprobe/sim` | `?layoutPath=` | which tools this machine has, a `cds.lib` near the layout, recent runs |
+| `GET /iprobe/sim` | `?layoutPath=&sourceFile=` | which tools this machine has, a `cds.lib` near the layout, recent runs, currents beside the layout or beside `sourceFile`, the file it is a copy of |
 | `POST /iprobe/sim` | `tb` + `cdsLib` \| `netlist` (+ `result` to convert only), `dut?`, `stop?`, `periods?`, `accurate?`, `test?`, `corner?`, `variables?`, `models?`, `sessionId?`, `map?`, `lvs?` | 202 with the job |
 | `GET`, `DELETE /iprobe/sim/<job>` | | `state`, `stages`, `fraction` of the transient, `log`, `error`, at the end `waveforms`, `summary`, `load`; cancel |
 
@@ -238,7 +238,7 @@ has a place in the layout, the verdict over all nets, the net on show, time.
 |---|---|---|
 | **Testbench** | library, cell, `cds.lib`; the instance that is the layout when there are several candidates | netlist, one transient, conversion, mapping. Needs Virtuoso and Spectre on the server; the panel says so before you start |
 | **Waveforms** | the path of a `vl3d.waveforms.v1` file or directory on the server | mapping only |
-| *next to the layout* | nothing: `<layout>.waves/` or `<layout>.waves.npz` beside the layout file (`waveforms/` beside a `layout.json`) is offered with one button | as with **Waveforms** |
+| *next to the layout* | nothing: `<layout>.waves/` or `<layout>.waves.npz` beside the layout file (`waveforms/` beside a `layout.json`) is offered with one button. The viewer has to know where the file is: load it by its path, a file chosen in the browser has none | as with **Waveforms** |
 | **Netlist** | your own Spectre netlist (and, under *More options*, an existing result to convert instead of simulating) | as above without the netlister |
 
 The four stages show their time, the transient its progress; *Log* follows the tool's log file; *Cancel* stops the tool and
@@ -317,5 +317,5 @@ Changing one recomputes ratios only; changing a conductivity or a resistance the
 
 *Examples → Iprobe → LC oscillator with currents* opens a fictional oscillator whose simulated currents are part of the plugin; press **Load
 these currents**. No design tool is needed. RCprobe shows its parasitics, EMprobe the field of its coil at the simulated amplitude.
-`python -m iprobe demo DIR` writes the same as files (`layout.json`, `tech.json`, `waveforms/`), for the command line or to open yourself; with
+`python -m iprobe demo DIR` writes the same as files (`layout.json`, `tech.json`, `waveforms/`), for the command line or to load by path (*Load → Local file path*); with
 `--drawn` also a clock buffer. To run the simulation yourself, open the oscillator and give `examples/iprobe/lc_oscillator_tb.scs` as the netlist (needs Spectre).

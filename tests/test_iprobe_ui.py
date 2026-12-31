@@ -864,6 +864,11 @@ def test_a_record_beside_the_layout_is_offered():
         assert simjob.waveforms_beside(layout)['path'].endswith('layout.waves'), 'the one with the name of the layout first'
         assert simjob.waveforms_beside(os.path.join(folder, 'other.json')) is None, 'currents of another layout'
         assert 'beside' not in simjob.describe(None)
+        # the viewer works on a copy of a file that was loaded by its path: what lies beside the original counts
+        copy = os.path.join(folder, 'data', 'EXAMPLE__OSCILLATOR__layout.json')
+        assert 'beside' not in simjob.describe(copy) and simjob.describe(copy, layout)['beside']['path'].endswith('layout.waves')
+        assert 'beside' not in simjob.describe(copy, os.path.join(folder, 'gone', 'layout.json'))
+        assert simjob.waveforms_beside(os.path.join(folder, 'layout.gds'))['path'].endswith('layout.waves')
     finally:
         shutil.rmtree(folder)
 

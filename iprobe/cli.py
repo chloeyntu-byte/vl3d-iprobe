@@ -159,7 +159,8 @@ def cmd_demo(args):
                 handle.write(text if isinstance(text, type(u'')) else text.decode('utf-8'))
         print('clock_buffer.json, .tech.json, .ixf written: a driven circuit whose transistors are plain polygons, for '
               'examples/iprobe/clock_buffer_tb.scs (pass the .ixf with --lvs)')
-    print('In the viewer: open layout.json, choose Analysis > Iprobe, then "Load these currents"')
+    print('In the viewer: Load, "Local file path", %s; then Analysis > Iprobe and "Load these currents"'
+          % os.path.abspath(os.path.join(args.folder, 'layout.json')))
     return 0
 
 

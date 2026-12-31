@@ -555,7 +555,7 @@ def waveforms_beside(layout_path):
     if not layout_path:
         return None
     folder, name = os.path.split(os.path.abspath(str(layout_path)))
-    stem = re.sub(r'\.json(\.gz)?$', '', name)
+    stem = re.sub(r'(?i)\.(json|gds|oas)(\.gz)?$', '', name)
     for found in [stem + '.waves.npz', stem + '.waves'] + (['waveforms'] if stem == 'layout' else []):
         path = os.path.join(folder, found)
         if os.path.exists(path):
@@ -567,8 +567,8 @@ def waveforms_beside(layout_path):
     return None
 
 
-def describe(layout_path=None):
-    """What this machine can do, before the user presses the button."""
+def describe(layout_path=None, source_file=None):
+    """What this machine can do, before the user presses the button. ``source_file``: the file ``layout_path`` is a copy of."""
     tools, problem = settings()
     out = {'tools': {}, 'problem': problem, 'runsFolder': runs_dir(), 'keepRuns': KEEP_RUNS,
            'runs': [r for r in runs() if r['waveforms'] and r['state'] == 'done'][:12]}
@@ -577,7 +577,7 @@ def describe(layout_path=None):
                               'command': tools.settings[tool] if tools else None}
     configured = os.environ.get('IPROBE_CDS_LIB') or (tools.settings.get('cdsLib') if tools else None)
     out['cdsLib'] = configured if configured and os.path.isfile(configured) else find_cds_lib(layout_path)
-    beside = waveforms_beside(layout_path)
+    beside = waveforms_beside(source_file) or waveforms_beside(layout_path)
     if beside:
         out['beside'] = beside
     busy = running()

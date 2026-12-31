@@ -145,6 +145,23 @@ try {
   await drawnAgain();
   await page.evaluate(() => { window.VL3D.modes.deactivate(); localStorage.clear(); });
 
+  // ---- a layout loaded by its path is served from a copy: the currents beside the original are offered, after a reload of the page, too ----------
+  await page.goto(base); await page.waitForFunction(() => window.VL3D?.ready); await page.evaluate(() => window.VL3D.ready);
+  await page.locator('#loadLibraryBtn').click();
+  await page.locator('#loadSourceKind').selectOption('stream');
+  await page.locator('#streamPathInput').fill(made.given);
+  await page.locator('#applyLibraryBtn').click();
+  for (const again of [false, true]) {
+    if (again) await page.reload();
+    for (let k = 0; k < 1200 && !(await page.evaluate(() => window.__VL3D_STATE?.cell === 'GIVEN' && window.__VL3D_STATE.idleRender)); k += 1) await page.waitForTimeout(50);
+    await page.evaluate(() => window.VL3D.ready.then(() => window.VL3D.modes.activate('iprobe')));
+    await page.locator('#iprBeside').waitFor();
+  }
+  await page.locator('#iprBeside button').click();
+  await ready();
+  assert.equal(await ip((s) => s.origin.source.path), made.given.replace(/layout\.json$/, 'waveforms'));
+  await page.evaluate(() => { window.VL3D.modes.deactivate(); localStorage.clear(); });
+
   // ---- empty: nothing loaded, the mode works on a default drive -------------------------------------------------
   await open();
   assert.equal(await page.evaluate(() => window.VL3D.extensions.get('iprobe')), undefined, 'lazy: not imported');

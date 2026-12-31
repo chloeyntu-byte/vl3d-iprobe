@@ -17,7 +17,7 @@
   POST   /trace     {sessionId, net | indices, run? | cut?}          current over the window at one place
   POST   /excitation {sessionId}                          simulated terminal currents as vl3d.excitation.v2
   GET    /progress/<task>                                 what the request sent with ``task: "<task>"`` is doing (progress.py)
-  GET    /sim       ?sessionId= | layoutPath=             simulation tools of this machine, recent runs
+  GET    /sim       ?sessionId= | layoutPath=&sourceFile=  simulation tools of this machine, recent runs, currents beside the layout
   POST   /sim       {sessionId?, tb | netlist, ...}       simulate and load; 202 with the job (simjob.plan: fields)
   GET    /sim/<id>                                        stages, log tail, result
   DELETE /sim/<id>                                        cancel
@@ -163,7 +163,7 @@ def sim_info(req):
     path = req.query.get('layoutPath')
     if req.query.get('sessionId'):
         path = req.session().layout.source_path
-    return simjob.describe(path)
+    return simjob.describe(path, req.query.get('sourceFile'))
 
 
 def sim_start(req):

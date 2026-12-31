@@ -83,6 +83,14 @@ def main(folder):
     os.makedirs(os.path.dirname(waves))
     header, matrix, _ = pipeline.convert(NETLIST, raw[0], waves, None, raw[1], raw[2])
     shutil.copytree(waves, os.path.join(folder, 'data', 'BESIDE.waves'))
+    # the files of `iprobe demo`, outside the folder the viewer serves
+    os.makedirs(os.path.join(folder, 'given'))
+    alone = [100.0, -120.0, 101.0, -119.0]                               # one shape of its own: the service knows layouts by content
+    given = dict(layout, cell='GIVEN', shapeCount=layout['shapeCount'] + 1, shapes=layout['shapes'] + [
+        {'layer': 'M1', 'type': 'box', 'purpose': 'drawing', 'net': '', 'hierPath': layout['cell'], 'points': [alone[:2], [alone[2], alone[1]], alone[2:], [alone[0], alone[3]]],
+         'bbox': {'min': alone[:2], 'max': alone[2:]}}])
+    write(os.path.join(folder, 'given', 'layout.json'), json.dumps(given))
+    shutil.copytree(waves, os.path.join(folder, 'given', 'waveforms'))
     # the same currents with other names for the pair: a partial map, and the file that repairs it
     for row in header['terminals']:
         row['instance'] = row['instance'].replace('GM/M1', 'CORE/Q17').replace('GM/M2', 'CORE/Q18')
@@ -100,7 +108,8 @@ def main(folder):
     write(os.path.join(folder, 'tools', 'no-licence'), u'#!/bin/sh\necho "ERROR (DB-320001): Failed to check out the '
           u'\'Design Framework\' license."\necho "Contact customer support for assistance."\nexit 111\n', run=True)
     print(json.dumps({'waves': waves, 'renamed': os.path.join(folder, 'renamed'), 'map': os.path.join(folder, 'map.json'),
-                      'netlist': NETLIST, 'cdsLib': os.path.join(folder, 'cds.lib'), 'tech': os.path.join(folder, 'tech.json')}))
+                      'netlist': NETLIST, 'cdsLib': os.path.join(folder, 'cds.lib'), 'tech': os.path.join(folder, 'tech.json'),
+                      'given': os.path.join(folder, 'given', 'layout.json')}))
 
 
 if __name__ == '__main__':

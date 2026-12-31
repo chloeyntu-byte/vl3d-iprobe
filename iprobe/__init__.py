@@ -6,4 +6,4 @@ Python surface, ``iprobe.pack`` the HTTP one, ``python -m iprobe`` the command l
 """
 import probecore  # noqa: F401  before numpy: it keeps the linear algebra to one thread
 
-__version__ = '0.1.0'      # the plugin's vl3d-extension.json must say the same (tests/test_iprobe.py)
+__version__ = '0.1.1'      # the plugin's vl3d-extension.json must say the same (tests/test_iprobe.py)

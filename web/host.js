@@ -38,7 +38,8 @@ export function techFromStack(api) {
   const layers = (api.stack.layers() || []).map((layer) => {
     const electrical = layer.electrical || {};
     return { ...electrical, name: layer.name, kind: electrical.kind || layer.semantic || 'other', zBottomUm: layer.zBottomUm, zTopUm: layer.zTopUm,
-      ...(layer.lowerLayer ? { lowerLayer: layer.lowerLayer } : {}), ...(layer.upperLayer ? { upperLayer: layer.upperLayer } : {}) };
+      ...(layer.lowerLayer ? { lowerLayer: layer.lowerLayer } : {}), ...(layer.upperLayer ? { upperLayer: layer.upperLayer } : {}),
+      ...(layer.lowerLayers ? { lowerLayers: layer.lowerLayers } : {}), ...(layer.upperLayers ? { upperLayers: layer.upperLayers } : {}) };
   }).filter((layer) => KINDS.includes(layer.kind));
   const tech = { schema: 'rcprobe.tech.v1', name: 'from-viewer-stack', layers };
   const dielectrics = api.stack.dielectrics?.();
@@ -56,13 +57,19 @@ const ROLES = { metal: 'metal', poly: 'poly', active: 'diffusion', via: 'via', c
 /**
  * The technology with the edits that change what is connected to what - the role of a layer, which layer it stands for, what a via joins, a
  * layer the profile does not have - as rcprobe.tech.v1, or null without such edits. The layout is indexed anew with it.
+ *
+ * A cut that lands on several layers has them in `lowerLayers` / `upperLayers` (viewer 1.3.1); they go along as they are. Without
+ * a list the table names one layer below each cut, also where an imported profile has more: a contact on poly or diffusion is then
+ * given both, or every device terminal of the layout would lose its metal.
  */
 export function editedStructure(api) {
   const table = api.tech?.export?.();
   if (!(table?.layers || []).some(({ sources = {} }) => ['role', 'sameAs', 'lowerLayer', 'upperLayer'].some((key) => sources[key] === 'user'))) return null;
   const base = techFromStack(api);
   const known = new Map((api.stack.layers() || []).map((layer) => [layer.name, layer.electrical || {}]));
-  const layers = table.layers.filter((layer) => ROLES[layer.role] && !layer.sameAs).map(({ sources, limits, role, ...layer }) => ({ ...known.get(layer.name), ...Object.fromEntries(Object.entries(layer).filter(([, value]) => value != null)), kind: ROLES[role] }));
+  const under = table.layers.filter((layer) => ['poly', 'active'].includes(layer.role) && !layer.sameAs).map((layer) => layer.name);
+  const lands = ({ role, lowerLayer, lowerLayers }) => (!lowerLayers?.length && role === 'contact' && under.includes(lowerLayer) ? { lowerLayers: under } : {});
+  const layers = table.layers.filter((layer) => ROLES[layer.role] && !layer.sameAs).map(({ sources, limits, role, ...layer }) => ({ ...known.get(layer.name), ...Object.fromEntries(Object.entries(layer).filter(([, value]) => value != null)), ...lands({ role, ...layer }), kind: ROLES[role] }));
   const extra = Object.fromEntries(['dielectrics', 'substrate', 'defaultEpsilonR'].filter((key) => table[key] != null).map((key) => [key, table[key]]));
   return { ...base, name: 'edited-in-viewer', layers, ...extra, aliases: { ...base.aliases, ...table.aliases } };
 }

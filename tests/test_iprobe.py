@@ -456,6 +456,13 @@ def test_drawn_transistors_by_the_lvs_cross_reference():
         # one column of the output stage: two of three outer straps feed one finger, the middle one two
         out = [abs(r['currentA']) for r in st.net('OUT', metric='avg')['runs'] if r['layer'] == 'M1']
         near(max(out), 2e-4, 2e-2)
+        # the viewer names one layer below the contacts and lists all of them; without the list the sources and drains are open
+        tech = example_buffer.technology()
+        cont = [l for l in tech['layers'] if l['name'] == 'CONT'][0]
+        cont['lowerLayer'] = 'POLY'
+        assert abs(reliability.state_of(Session(doc, tech=tech)).load(wave, lvs=[path])['coverage']['currentRmsFraction'] - 1.0) < 1e-4
+        del cont['lowerLayers']
+        assert reliability.state_of(Session(doc, tech=tech)).load(wave, lvs=[path])['coverage']['currentRmsFraction'] < 0.1
         # without the cross reference nothing is guessed
         assert st.load(wave)['coverage']['instancesMatched'] == 0
     finally:

@@ -274,7 +274,11 @@ export class Session {
     try {
       const info = this.api.layout.info();
       const path = info ? await Promise.resolve(this.api.layout.sourcePath()).catch(() => null) : null;
-      this.machine = await this.call(`/sim${path ? `?layoutPath=${encodeURIComponent(path)}` : ''}`);
+      // a file loaded by its path is served from a copy; what belongs to it lies next to the original
+      if (/^(\/|[A-Za-z]:[\\/])/.test(info?.source || '')) this.api.storage.set(`file.${this.layoutKey}`, info.source);
+      const file = this.api.storage.get(`file.${this.layoutKey}`, null);
+      const query = Object.entries({ layoutPath: path, sourceFile: file }).filter(([, value]) => value).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
+      this.machine = await this.call(`/sim${query ? `?${query}` : ''}`);
       if (!this.form.cdsLib && this.machine.cdsLib) this.form.cdsLib = this.machine.cdsLib;
       if (this.machine.running && this.origin.status === 'empty' && this.api.storage.get('job', null) === this.machine.running) this.followJob(this.machine.running);
       this.notify('origin');
