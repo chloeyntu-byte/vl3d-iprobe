@@ -6,7 +6,7 @@ iteration, not an electromigration sign-off.** It knows no process, layer or cel
 
 ![The whole layout coloured by share of the current limit with the worst places labelled, the verdict in the panel and a table of all nets below](docs/screenshots/all-nets.webp)
 
-[中文说明](#中文说明) · [Method, limits, viewer mode](docs/IPROBE.md) · [Simulation set-up](docs/IPROBE_SIM.md)
+[中文说明](#中文说明) · [The VL3D suite](#part-of-the-vl3d-suite) · [Method, limits, viewer mode](docs/IPROBE.md) · [Simulation set-up](docs/IPROBE_SIM.md)
 
 * Takes your testbench, saves the current at every device terminal, runs one short transient (Spectre), and finds the place of every
   device in the layout. Any circuit works; a waveform file or an existing netlist does, too. The panel says how much of the simulated
@@ -26,6 +26,21 @@ parallel paths is resistive; metal inside devices is not analysed. Not an electr
 | **One net**: segments, via cuts, and any instant of the simulation | **Your testbench**: netlist, simulation and mapping with their progress |
 
 The pictures show the example "LC oscillator with currents" that comes with this plugin (*Examples* menu), a fictional layout. The testbench picture was taken with a stand-in for the simulator.
+
+## Part of the VL3D suite
+
+![Layout 3D Viewer is the engine; RCprobe, Iprobe and EMprobe add analysis to it; RCprobe and Iprobe share the Python backend probecore; EMprobe runs in the browser only](docs/suite.svg)
+
+| Repository | What it is |
+|---|---|
+| [layout-3d-viewer](https://github.com/chloeyntu-byte/layout-3d-viewer) | the engine: opens, searches, cuts and draws the layout. Every plugin needs it |
+| [vl3d-rcprobe](https://github.com/chloeyntu-byte/vl3d-rcprobe) | RCprobe: how much R and C a net has, to what, and where it comes from |
+| [vl3d-iprobe](https://github.com/chloeyntu-byte/vl3d-iprobe) | Iprobe: which wire or via carries more than its layer allows, with simulated currents |
+| [vl3d-emprobe](https://github.com/chloeyntu-byte/vl3d-emprobe) | EMprobe: how far the field of a coil reaches, and how much of a line carries current |
+| [vl3d-probecore](https://github.com/chloeyntu-byte/vl3d-probecore) | the Python backend RCprobe and Iprobe share; the viewer starts it when it is needed |
+
+* **Only Iprobe**: you need the viewer, probecore and this repository. The commands under [Install](#install) set up all of it.
+* **All three plugins**: [one block of commands](https://github.com/chloeyntu-byte/vl3d-probecore#everything-at-once) in the README of probecore.
 
 ## Install
 
@@ -147,6 +162,21 @@ Iprobe 是 Layout 3D Viewer 的电流与可靠性插件，也可以当命令行�
 | **单条 net**：每段走线、每组过孔，以及仿真中任一时刻 | **跑你的 TB**：出网表、仿真、对应到版图，都有进度 |
 
 图里用的是 本插件自带（*Examples* 菜单里）的虚构版图 “LC oscillator with currents”。跑 TB 的那张图用的是替身仿真器。
+
+### 在 VL3D 体系里的位置
+
+![Layout 3D Viewer 是引擎，RCprobe、Iprobe、EMprobe 三个插件往上加分析功能；RCprobe 和 Iprobe 共用 Python 后端 probecore，EMprobe 只在浏览器里运行](docs/suite.svg)
+
+| 仓库 | 是什么 |
+|---|---|
+| [layout-3d-viewer](https://github.com/chloeyntu-byte/layout-3d-viewer) | 引擎：打开、查找、剖切、显示版图，每个插件都需要它 |
+| [vl3d-rcprobe](https://github.com/chloeyntu-byte/vl3d-rcprobe) | RCprobe：一条 net 有多少 R 和 C，对谁，来自哪里 |
+| [vl3d-iprobe](https://github.com/chloeyntu-byte/vl3d-iprobe) | Iprobe：按仿真电流，哪段线、哪组过孔超过本层限值 |
+| [vl3d-emprobe](https://github.com/chloeyntu-byte/vl3d-emprobe) | EMprobe：线圈的磁场影响到多远，线宽里有多少在导电 |
+| [vl3d-probecore](https://github.com/chloeyntu-byte/vl3d-probecore) | RCprobe 和 Iprobe 共用的 Python 后端，用到时由查看器启动 |
+
+* **只用 Iprobe**：需要查看器、probecore 和本仓库，下面“安装”里的命令会一起装好。
+* **三个插件都装**：用 probecore 的 README 里的[一段命令](https://github.com/chloeyntu-byte/vl3d-probecore#everything-at-once)。
 
 ### 安装
 
