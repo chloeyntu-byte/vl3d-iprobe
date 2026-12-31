@@ -1,0 +1,143 @@
+/* Iprobe panel and dock. Colours, radii and control styles are the viewer's; this file only arranges. */
+.ipr, .ipr section, .ipr-card, .ipr-setup, .ipr-netbody, .ipr-coverage, .ipr-map, .ipr-scrub, .ipr-alert, .ipr-item { grid-template-columns: minmax(0, 1fr); }
+.ipr { container-type: inline-size; }
+.ipr { display: grid; gap: 14px; font-size: 12px; line-height: 1.45; }
+.ipr [hidden], .ipr-dock [hidden] { display: none !important; }
+.ipr h3, .ipr h4 { margin: 0; overflow-wrap: anywhere; }
+.ipr h3 { font-size: 13px; }
+.ipr h4 { font-size: 12px; }
+.ipr p { margin: 0; }
+.ipr section { display: grid; gap: 9px; min-width: 0; }
+.ipr section + section { padding-top: 12px; border-top: 1px solid var(--line); }
+.ipr-note { color: var(--muted); font-size: 11.5px; }
+.ipr-note.is-warn { padding-left: 9px; border-left: 2px solid var(--warn); color: var(--text); }
+.ipr-num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ipr-head, .ipr-nethead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ipr-head h3, .ipr-nethead h3 { flex: 1; min-width: 0; }
+.ipr-head.is-top { align-items: flex-start; }
+.ipr-head .vl3d-kit-btn { flex: none; }
+.ipr-nethead > span:empty { display: none; }
+.ipr-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ipr-card, .ipr-setup, .ipr-netbody { display: grid; gap: 9px; min-width: 0; }
+.ipr details > summary { color: var(--muted); cursor: pointer; }
+.ipr details > summary:hover { color: var(--text); }
+.ipr details[open] > summary { margin-bottom: 7px; }
+.ipr-wide .vl3d-kit-field { grid-template-columns: minmax(0, 1fr); }
+.ipr-wide .vl3d-kit-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ipr .is-invalid .vl3d-kit-help { color: var(--danger); }
+.ipr .is-invalid input { border-color: var(--danger); }
+
+.ipr-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 0; }
+.ipr-facts dt { color: var(--muted); }
+.ipr-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.ipr-alert { display: grid; gap: 5px; justify-items: start; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.ipr-alert p { overflow-wrap: anywhere; }
+.ipr-alert details { width: 100%; min-width: 0; }
+.ipr pre { max-height: 190px; margin: 0; padding: 7px 8px; overflow: auto; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-soft); font: 10.5px/1.5 ui-monospace, Consolas, "DejaVu Sans Mono", monospace; white-space: pre; }
+
+/* stages of a simulation */
+.ipr-stages { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ipr-stages li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--muted); }
+.ipr-stages .is-running { color: var(--text); font-weight: 650; }
+.ipr-stages .is-done { color: var(--text); }
+.ipr-dot { width: 9px; height: 9px; border: 1.5px solid var(--line-strong); border-radius: 50%; }
+.is-running > .ipr-dot { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-2-soft); }
+.is-done > .ipr-dot { border-color: var(--ok); background: var(--ok); }
+.is-error > .ipr-dot { border-color: var(--danger); background: var(--danger); }
+
+/* coverage */
+.ipr-coverage { display: grid; gap: 5px; }
+.ipr-meter { height: 5px; overflow: hidden; border-radius: 3px; background: var(--line); }
+.ipr-meter i { display: block; height: 100%; background: var(--ok); transform-origin: left; }
+.ipr-coverage.is-warn .ipr-meter i { background: var(--warn); }
+.ipr-coverage.is-error .ipr-meter i { background: var(--danger); }
+.ipr-coverage b { font-variant-numeric: tabular-nums; }
+.ipr-list { display: grid; gap: 6px; max-height: 210px; margin: 0 0 8px; padding: 0; overflow: auto; list-style: none; }
+.ipr-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+.ipr-list span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipr-list small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; }
+.ipr-map { display: grid; gap: 6px; }
+
+.ipr-recent { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ipr-recent button { display: flex; justify-content: space-between; gap: 10px; width: 100%; min-height: 28px; padding: 3px 8px; border-color: transparent; background: transparent; text-align: left; font-size: 12px; font-weight: 500; }
+.ipr-recent button:hover { background: var(--accent-2-soft); }
+.ipr-recent span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipr-recent small { flex: none; color: var(--muted); }
+
+/* the three numbers */
+.ipr-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; }
+.ipr-kpi { white-space: normal; display: grid; align-content: start; gap: 1px; min-width: 0; min-height: 0; padding: 8px 9px; border: 0; border-radius: 0; background: transparent; color: var(--text); text-align: left; font: inherit; }
+.ipr-kpi + .ipr-kpi { border-left: 1px solid var(--line); }
+.ipr-kpis.is-old b { opacity: 0.55; }
+.ipr-outdated { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.ipr-kpi b { font-size: clamp(15px, 6.4cqi, 19px); letter-spacing: -0.01em; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ipr-kpi span { color: var(--muted); font-size: 11px; line-height: 1.3; }
+button.ipr-kpi:disabled { opacity: 1; cursor: default; }
+button.ipr-kpi:not(:disabled):hover { background: var(--accent-2-soft); }
+.ipr-kpi.is-error b { color: var(--danger); }
+.ipr-kpi.is-warn b { color: var(--warn); }
+.ipr-kpi.is-ok b { color: var(--ok); }
+body.light-theme .ipr-kpi.is-warn b { color: color-mix(in srgb, var(--warn) 55%, #000); }
+body.light-theme .ipr-kpi.is-ok b { color: color-mix(in srgb, var(--ok) 48%, #000); }
+
+/* one net */
+.ipr-controls .vl3d-kit-field.is-segmented { grid-template-columns: 52px minmax(0, 1fr); }
+.ipr-worst { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.ipr-spot { white-space: normal; display: grid; align-content: start; gap: 1px; min-width: 0; min-height: 0; padding: 7px 9px; text-align: left; font: inherit; }
+.ipr-spot span, .ipr-spot small { color: var(--muted); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+.ipr-spot b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ipr-spot.is-over b { color: var(--danger); }
+.ipr-spot.is-near b { color: var(--warn); }
+body.light-theme .ipr-spot.is-near b { color: color-mix(in srgb, var(--warn) 55%, #000); }
+.ipr-item { display: grid; gap: 5px; padding: 8px 10px; border-radius: 6px; background: var(--surface-raised); }
+.ipr-notes { display: grid; gap: 4px; margin: 0; padding-left: 16px; color: var(--muted); font-size: 11.5px; }
+.ipr-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.ipr-key i { width: 10px; height: 10px; border-radius: 2px; }
+.ipr-drive { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-bottom: 4px; }
+.ipr-drive > button { grid-column: 1 / -1; }
+
+/* time */
+.ipr-scrub { display: grid; gap: 6px; }
+.ipr-scrub input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent-2); }
+.ipr-scrub output { font-variant-numeric: tabular-nums; }
+.ipr-wave svg { display: block; width: 100%; height: 54px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-soft); }
+.ipr-wave path { fill: none; stroke: var(--accent-2); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ipr-wave .zero { stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ipr-wave .now { stroke: var(--text); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ipr-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+.ipr-steps .vl3d-kit-btn { padding: 0 2px; font-size: 11.5px; }
+
+/* dock */
+.ipr-dock { position: relative; overflow: hidden; container-type: inline-size; }
+.vl3d-dock-body.ipr-dock { padding: 1px 8px 4px; }
+.ipr-name { display: flex; min-width: 0; max-width: 100%; }
+.ipr-name-head { flex: 0 1 auto; min-width: 1.2em; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.ipr-name-tail { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ipr-name-head + .ipr-name-tail { flex-shrink: 0; max-width: 100%; }
+.ipr-tab { display: flex; flex-direction: column; gap: 6px; }
+.ipr-dock .ipr-tab[hidden] { display: none; }
+.ipr-tablebox { flex: 1; min-height: 0; overflow: hidden; }
+.ipr-tabbar[hidden] { display: none; }
+.vl3d-dock-header .ipr-tabbar { display: flex; align-items: center; gap: 4px 10px; margin-left: auto; }
+.vl3d-dock-header:has(.ipr-basis:not([hidden])) .vl3d-dock-title { flex: none; }
+.ipr-basis { flex: 1; min-width: 0; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.ipr-basis[hidden] { display: none; }
+@container (max-width: 900px) { .ipr-basis { display: none; } }
+.vl3d-dock-header:has(.ipr-tabbar) { container-type: inline-size; padding-block: 1px; }
+@container (max-width: 560px) { .ipr-tabbar .vl3d-kit-label { display: none; } }
+/* a wide dock has room for the search next to the tabs: two rows more of the table */
+@container (min-width: 900px) {
+  .ipr-dock .ipr-tablebox { overflow: visible; }
+  .ipr-dock .ipr-tab .vl3d-kit-table-bar { position: relative; z-index: 1; margin: -32px 0 0 350px; }
+  .ipr-dock .vl3d-kit-tabpanel { padding-top: 4px; }
+  .ipr-dock .vl3d-kit-table { gap: 3px; }
+}
+.ipr-tabbar select { flex: none; width: auto; min-height: 28px; padding: 0 6px; font-size: 12px; }
+.ipr-inline { container-type: normal; flex: none; }
+.ipr-inline .vl3d-kit-field { display: flex; }
+.ipr-inline .vl3d-kit-segments button { flex: none; padding: 0 10px; }
+.ipr-tabprogress { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ipr-tabprogress:empty { display: none; }
+.ipr-tabprogress .vl3d-kit-progress { width: 190px; }
+.ipr-reason { font-weight: 600; }

@@ -1,0 +1,33 @@
+{
+  "id": "iprobe",
+  "name": "Iprobe",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minViewerVersion": "1.3.0",
+  "entry": "web/plugin.js",
+  "description": "Simulated currents of the circuit on its layout: current density per routed segment, share of the per-layer limits, current per via cut, any instant of the simulation (engineering estimate, not sign-off).",
+  "activation": "lazy",
+  "technology": ["roles", "connections", "widths"],
+  "examples": [
+    {
+      "id": "oscillator",
+      "name": "LC oscillator with currents",
+      "description": "Fictional oscillator with a simulated record beside it: currents, parasitics and the field of its coil on one layout",
+      "layout": "examples/oscillator.json",
+      "mode": "iprobe"
+    }
+  ],
+  "modes": [
+    {
+      "id": "iprobe",
+      "title": "Iprobe: current density & reliability",
+      "description": "Runs your testbench, puts the currents on the layout and compares every net with its limits",
+      "order": 40,
+      "requires": { "layout": true, "backend": true }
+    }
+  ],
+  "backend": {
+    "service": "probe-core",
+    "command": ["{python}", "-m", "probecore.serve", "--port", "{port}"]
+  }
+}

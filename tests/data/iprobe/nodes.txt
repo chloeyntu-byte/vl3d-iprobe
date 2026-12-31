@@ -1,0 +1,169 @@
+
+************************************
+Terminal to node map `iprobe_nodes':
+************************************
+
+
+capacitor: X0.BANK<0>.CN.c0 of mim_generic
+          1 : outn
+          2 : X0.BANK<0>.CN.i
+
+capacitor: X0.BANK<0>.CN.cg of mim_generic
+          1 : outn
+          2 : 0
+
+capacitor: X0.BANK<0>.CN.cs of mim_generic
+          1 : X0.BANK<0>.b
+          2 : 0
+
+capacitor: X0.BANK<0>.CP.c0 of mim_generic
+          1 : outp
+          2 : X0.BANK<0>.CP.i
+
+capacitor: X0.BANK<0>.CP.cg of mim_generic
+          1 : outp
+          2 : 0
+
+capacitor: X0.BANK<0>.CP.cs of mim_generic
+          1 : X0.BANK<0>.a
+          2 : 0
+
+capacitor: X0.BANK<1>.CN.c0 of mim_generic
+          1 : outn
+          2 : X0.BANK<1>.CN.i
+
+capacitor: X0.BANK<1>.CN.cg of mim_generic
+          1 : outn
+          2 : 0
+
+capacitor: X0.BANK<1>.CN.cs of mim_generic
+          1 : X0.BANK<1>.b
+          2 : 0
+
+capacitor: X0.BANK<1>.CP.c0 of mim_generic
+          1 : outp
+          2 : X0.BANK<1>.CP.i
+
+capacitor: X0.BANK<1>.CP.cg of mim_generic
+          1 : outp
+          2 : 0
+
+capacitor: X0.BANK<1>.CP.cs of mim_generic
+          1 : X0.BANK<1>.a
+          2 : 0
+
+capacitor: X0.CD of oscillator
+          1 : vdd
+          2 : 0
+
+
+inductor: X0.TANK.LN of tank
+          1 : outn
+          2 : X0.TANK.y
+
+inductor: X0.TANK.LP of tank
+          1 : outp
+          2 : X0.TANK.x
+
+
+isource: IREF
+       sink : vdd
+        src : bias
+
+
+mos1: X0.BANK<0>.MSW of cap_bit
+          d : X0.BANK<0>.a
+          g : en
+          s : X0.BANK<0>.b
+          b : 0
+
+mos1: X0.BANK<1>.MSW of cap_bit
+          d : X0.BANK<1>.a
+          g : en
+          s : X0.BANK<1>.b
+          b : 0
+
+mos1: X0.GM.M1 of gm_pair
+          d : outp
+          g : outn
+          s : X0.tail
+          b : 0
+
+mos1: X0.GM.M2 of gm_pair
+          d : outn
+          g : outp
+          s : X0.tail
+          b : 0
+
+mos1: X0.MIR.MOUT of mirror
+          d : X0.tail
+          g : bias
+          s : 0
+          b : 0
+
+mos1: X0.MIR.MREF of mirror
+          d : bias
+          g : bias
+          s : 0
+          b : 0
+
+
+resistor: RLN
+          1 : outn
+          2 : 0
+
+resistor: RLP
+          1 : outp
+          2 : 0
+
+resistor: X0.BANK<0>.CN.r0 of mim_generic
+          1 : X0.BANK<0>.CN.i
+          2 : X0.BANK<0>.b
+
+resistor: X0.BANK<0>.CP.r0 of mim_generic
+          1 : X0.BANK<0>.CP.i
+          2 : X0.BANK<0>.a
+
+resistor: X0.BANK<0>.RA of cap_bit
+          1 : X0.BANK<0>.a
+          2 : 0
+
+resistor: X0.BANK<0>.RB of cap_bit
+          1 : X0.BANK<0>.b
+          2 : 0
+
+resistor: X0.BANK<1>.CN.r0 of mim_generic
+          1 : X0.BANK<1>.CN.i
+          2 : X0.BANK<1>.b
+
+resistor: X0.BANK<1>.CP.r0 of mim_generic
+          1 : X0.BANK<1>.CP.i
+          2 : X0.BANK<1>.a
+
+resistor: X0.BANK<1>.RA of cap_bit
+          1 : X0.BANK<1>.a
+          2 : 0
+
+resistor: X0.BANK<1>.RB of cap_bit
+          1 : X0.BANK<1>.b
+          2 : 0
+
+resistor: X0.TANK.RN of tank
+          1 : X0.TANK.y
+          2 : vdd
+
+resistor: X0.TANK.RP of tank
+          1 : X0.TANK.x
+          2 : vdd
+
+
+vsource: EN_SRC
+          p : en
+          n : 0
+
+vsource: VDD_SRC
+          p : vdd
+          n : 0
+
+
+

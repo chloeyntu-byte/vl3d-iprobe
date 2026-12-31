@@ -1,0 +1,16 @@
+// Invented device models for the example testbenches. They describe no real process.
+simulator lang=spectre
+library generic
+section typ
+model nmos_generic mos1 type=n vto=0.35 kp=300u lambda=0.1 tox=2.5n cgso=0.3n cgdo=0.3n
+model pmos_generic mos1 type=p vto=-0.35 kp=120u lambda=0.1 tox=2.5n cgso=0.3n cgdo=0.3n
+// a process capacitor as foundries deliver it: a subcircuit with parasitics inside
+subckt mim_generic top bot sub
+parameters c=100f
+    c0 (top i) capacitor c=c
+    r0 (i bot) resistor r=2
+    cs (bot sub) capacitor c=c/20
+    cg (top 0) capacitor c=c/100
+ends mim_generic
+endsection typ
+endlibrary generic

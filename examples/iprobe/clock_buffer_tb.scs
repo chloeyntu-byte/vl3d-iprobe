@@ -1,0 +1,29 @@
+// A driven circuit for iprobe.sim: a two-stage clock buffer at 1 GHz. Everything here is invented.
+// Its layout: python -m iprobe demo DIR --drawn (clock_buffer.json, clock_buffer.ixf, clock_buffer.tech.json)
+simulator lang=spectre
+global 0
+parameters vdd=1.2
+include "generic_models.scs" section=typ
+
+VDD_SRC (vdd 0) vsource dc=vdd
+CK_SRC  (ck 0) vsource type=pulse val0=0 val1=vdd period=1n rise=20p fall=20p width=480p
+X0      (ck out vdd 0) clock_buffer
+CLOAD   (out 0) capacitor c=60f
+
+// ---- the circuit that has a layout ----
+subckt clock_buffer in out vdd vss
+    X1 (in mid vdd vss) inv_x1
+    X2 (mid out vdd vss) inv_x4
+ends clock_buffer
+
+subckt inv_x1 a y vdd vss
+    MN (y a vss vss) nmos_generic w=1u l=0.1u
+    MP (y a vdd vdd) pmos_generic w=2u l=0.1u
+ends inv_x1
+
+subckt inv_x4 a y vdd vss
+    MN (y a vss vss) nmos_generic w=1u l=0.1u m=4
+    MP (y a vdd vdd) pmos_generic w=2u l=0.1u m=4
+ends inv_x4
+
+tran tran stop=12n errpreset=conservative method=gear2only

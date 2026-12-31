@@ -1,0 +1,52 @@
+// A small LC oscillator testbench for iprobe.sim. Everything here is invented:
+// ideal sources, R, L, C and the simulator's level-1 MOS model with round numbers.
+simulator lang=spectre
+global 0
+parameters vdd=1.2 ibias=1m
+include "generic_models.scs" section=typ
+
+VDD_SRC (vdd 0) vsource dc=vdd
+IREF    (vdd bias) isource dc=ibias
+EN_SRC  (en 0) vsource dc=vdd
+X0      (outp outn vdd 0 bias en) oscillator
+RLP     (outp 0) resistor r=5k
+RLN     (outn 0) resistor r=5k
+ic outp=1.25 outn=1.15
+
+// ---- the circuit that has a layout ----
+subckt oscillator outp outn vdd vss bias en
+    TANK (outp outn vdd) tank
+    GM (outp outn tail vss) gm_pair
+    MIR (tail bias vss) mirror
+    BANK\<1\> (outp outn en vss) cap_bit m=2
+    BANK\<0\> (outp outn en vss) cap_bit
+    CD (vdd vss) capacitor c=2p
+ends oscillator
+
+subckt tank p n ct
+    LP (p x) inductor l=1n
+    RP (x ct) resistor r=2
+    LN (n y) inductor l=1n
+    RN (y ct) resistor r=2
+ends tank
+
+subckt gm_pair dp dn s b
+    M1 (dp dn s b) nmos_generic w=40u l=0.1u
+    M2 (dn dp s b) nmos_generic w=40u l=0.1u
+ends gm_pair
+
+subckt mirror out in vss
+    MREF (in in vss vss) nmos_generic w=20u l=0.2u
+    MOUT (out in vss vss) nmos_generic w=20u l=0.2u m=4
+ends mirror
+
+subckt cap_bit p n en vss
+    CP (p a vss) mim_generic c=100f
+    CN (n b vss) mim_generic c=100f
+    MSW (a en b vss) nmos_generic w=10u l=0.1u
+    RA (a vss) resistor r=20k
+    RB (b vss) resistor r=20k
+ends cap_bit
+
+tran tran stop=30n errpreset=conservative maxstep=5p
+save outp outn

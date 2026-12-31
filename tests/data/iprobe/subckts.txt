@@ -1,0 +1,47 @@
+
+***************************************
+Subcircuit parameters `iprobe_subckts':
+***************************************
+
+
+Sub-Circuit: tank
+Subckt Params: 
+Subckt Terminals: p n ct
+Subckt Instances: X0.TANK
+
+
+
+Sub-Circuit: mim_generic
+Subckt Params: c
+Subckt Terminals: top bot sub 0
+Subckt Instances: X0.BANK<1>.CP X0.BANK<1>.CN X0.BANK<0>.CP X0.BANK<0>.CN
+
+
+
+Sub-Circuit: cap_bit
+Subckt Params: 
+Subckt Terminals: p n en vss 0
+Subckt Instances: X0.BANK<1> X0.BANK<0>
+
+
+
+Sub-Circuit: oscillator
+Subckt Params: 
+Subckt Terminals: outp outn vdd vss bias en 0
+Subckt Instances: X0
+
+
+
+Sub-Circuit: mirror
+Subckt Params: 
+Subckt Terminals: out in vss
+Subckt Instances: X0.MIR
+
+
+
+Sub-Circuit: gm_pair
+Subckt Params: 
+Subckt Terminals: dp dn s b
+Subckt Instances: X0.GM
+
+
